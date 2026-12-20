@@ -3,6 +3,7 @@ import Deck from './components/Deck.jsx'
 import Sparkles from './components/Sparkles.jsx'
 import ConfettiLayer, { spawnConfetti } from './components/Confetti.jsx'
 import Cursor from './components/Cursor.jsx'
+import Piano from './components/Piano.jsx'
 import { skills, experiences, projects } from './data.js'
 
 function MagicianSVG() {
@@ -317,15 +318,7 @@ function Hero({ onActs, onTricks, onMagicianClick, erupting }) {
             <h4>RCM Level 10 — Piano &amp; Theory</h4>
             <p>recovering classical pianist</p>
           </div>
-          <div className="piano-keys">
-            <div className="k-w" /><div className="k-w" /><div className="k-w" /><div className="k-w" />
-            <div className="k-w" /><div className="k-w" /><div className="k-w" /><div className="k-w" />
-            <div className="k-b" style={{ left: '8%' }} />
-            <div className="k-b" style={{ left: '21%' }} />
-            <div className="k-b" style={{ left: '46%' }} />
-            <div className="k-b" style={{ left: '59%' }} />
-            <div className="k-b" style={{ left: '72%' }} />
-          </div>
+          <Piano />
         </div>
         <div className="hb b-langs">
           <h4>Languages</h4>

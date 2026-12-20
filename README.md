@@ -42,3 +42,6 @@ Click any card to flip it open with confetti. Use the side dock (right edge) or
 press the keyboard shortcuts in the deck chooser to navigate.
 
 — Terry
+
+## Credits
+Piano samples in `public/piano/` are from the Salamander Grand Piano by Alexander Holm, licensed CC-BY 3.0.
