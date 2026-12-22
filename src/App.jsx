@@ -84,7 +84,7 @@ function Nav() {
   return (
     <nav className={scrolled ? 'scrolled' : ''}>
       <a href="#" className="brand">
-        <img className="brand-logo" src="/logo.png" alt="TH monogram" />
+        <img className="brand-logo" src="/th-spade.png" alt="TH monogram" />
         <span>
           Terry<em>.</em>
         </span>

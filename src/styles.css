@@ -88,10 +88,8 @@ nav.scrolled::before { opacity: 1; }
   letter-spacing: -.02em; color: var(--bone);
 }
 .brand-logo {
-  width: 38px; height: 38px;
-  border-radius: 9px;
-  object-fit: cover;
-  background: var(--ink);
+  width: 30px; height: 42px;
+  object-fit: contain;
   filter: drop-shadow(0 4px 14px rgba(163,193,245,.28));
   transition: transform .35s cubic-bezier(.16,1,.3,1), filter .35s;
 }
