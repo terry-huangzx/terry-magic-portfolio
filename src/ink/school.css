@@ -1,0 +1,307 @@
+.fallback button.queen{left:50%!important;top:86%!important}
+.school{
+  position:fixed;inset:0;text-align:center;opacity:var(--reveal);color:#101d30;
+  --blue:#144883;--serif:Cormorant,Georgia,serif;
+  font:400 clamp(13px,1.11vw,19px)/1.5 system-ui,sans-serif
+}
+.school :is(h2,h3,p,ul){margin:0;padding:0}
+.school h2{font:400 min(6vw,9.1vh)/1.1 var(--serif);letter-spacing:-.04em}
+.school .small-caps{
+  font:550 clamp(10px,.86vw,14px)/1.55 system-ui,sans-serif;letter-spacing:.18em;
+  color:var(--blue);text-transform:uppercase
+}
+.school :is(.back,.to-skills){z-index:1}
+.school .to-skills{color:var(--blue);font-weight:650}
+.school .to-skills svg{width:25px}
+.school :is(.to-skills,.field-name) svg{transition:translate .36s}
+.school :is(.disciplines button,.to-skills):is(:hover,:focus-visible) svg:not(.brush-mark){translate:4px -3px}
+.school button.exit-school:hover svg{translate:-5px 0}
+.school-heading{padding-top:15vh}
+.school-heading h2{margin:1.1vh 0 1.5vh}
+.standing,.relation{color:#394c61}
+.standing i{display:inline-block;vertical-align:middle;border-radius:50%;background:#306099;width:3px;height:3px;margin:0 .7em}
+.disciplines{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));perspective:1000px;
+  width:var(--span);margin:5.5vh auto 0
+}
+.disciplines button{
+  display:grid;place-items:center;align-content:start;gap:.45vh;min-width:15vw;
+  font:400 clamp(19px,min(2.22vw,3.9vh),44px)/1.2 var(--serif);
+  transition:color .4s,translate .6s;transform-style:preserve-3d
+}
+.disciplines button:nth-child(1){transform:translate3d(0,1vh,-34px)}
+.disciplines button:nth-child(2){transform:translate3d(0,-1vh,36px)}
+.disciplines button:nth-child(3){transform:translate3d(0,-.6vh,-68px)}
+.disciplines button:is(:hover,:focus-visible){color:var(--blue);translate:0 -.7vh 57px}
+.field-name{position:relative;white-space:nowrap}
+.field-name svg{width:.55em;position:absolute;left:102%;top:-.1em;color:#18508a}
+.qualification{font:450 clamp(12px,1vw,18px)/1.5 system-ui,sans-serif;color:#44556b}
+.brush-mark{display:block;width:min(7.6vw,10vh);fill:none;stroke:#101b2a;stroke-linejoin:bevel;margin-bottom:1vh}
+.school.landed .brush-mark .tracer{
+  stroke-dasharray:1;animation:trace-ink .72s calc(var(--stroke)*.095s + var(--n,0)*.05s) both ease-out
+}
+@keyframes trace-ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.relation strong{font-weight:550;color:var(--blue);margin-right:.7em}
+.field-view h3{margin:6vh 0 2.2vh}
+.field-view ul{
+  list-style:none;display:flex;justify-content:center;flex-wrap:wrap;
+  margin:auto;max-width:min(68vw,64em);gap:1.5vh 2.3em;
+  font:400 clamp(19px,1.95vw,34px)/1.3 var(--serif)
+}
+.field-view li{position:relative}
+.field-view li:before{
+  content:'';position:absolute;right:calc(100% + .28em);top:.57em;width:.55em;height:.16em;
+  background:url(./art/brush.webp) center/100% 100%;mix-blend-mode:multiply
+}
+.school.landed :is(.school-heading,.field-view ul,.field-view h3,.disciplines,.skills-view){
+  animation:arrive .62s ease-out both
+}
+@keyframes arrive{from{opacity:0;translate:0 1.6vh}to{opacity:1;translate:0 0}}
+.campus{--span:min(72vw,142vh)}
+.campus .school-heading{padding-top:11vh}
+.confluence{
+  display:block;width:calc(var(--span)*.6667);height:8vh;
+  margin:1.4vh auto .5vh;fill:none;stroke:#365886;stroke-width:1.25;opacity:.79
+}
+.confluence path{vector-effect:non-scaling-stroke;stroke-dasharray:1}
+.confluence path:nth-child(2){stroke-width:1.65}
+.landed .confluence path{animation:trace-ink .75s .32s ease-out both}
+.school .skills-link{
+  display:inline-flex;align-items:center;justify-content:center;gap:.3em;
+  position:relative;min-height:42px;padding:.1em .25em .32em;
+  font:400 clamp(25px,2.65vw,50px)/1 var(--serif);letter-spacing:-.022em;
+  text-shadow:0 0 8px #fffdf6,0 1px 10px #fffdf6
+}
+.school .skills-link svg{width:.82em}
+.school .skills-link:after{height:7px;transform:scaleX(.89);bottom:0}
+.school .skills-link:hover:after{transform:scaleX(1.06)}
+.skills-view{position:absolute;inset:0;padding-top:3.7vh;--sheet:min(9.8vw,14.5vh)}
+.skills-view.compact{--sheet:min(16vw,25vh)}
+.skills-view h2,.skills-view .categories{position:relative;z-index:2}
+.blank-deck{
+  position:absolute;inset:0;pointer-events:none;isolation:isolate;
+  --range:min(89vw,155vh);--drop:53vh;--centre:53%;
+  transition:scale .58s ease,translate .58s ease
+}
+.compact .blank-deck{--range:min(82vw,149vh);--drop:29vh;--centre:51%}
+.blank-deck i{
+  position:absolute;top:var(--centre);left:50%;translate:-50% -50%;
+  height:var(--sheet);aspect-ratio:5/7;
+  --land-x:calc(var(--x) * var(--range));--land-y:calc(var(--y) * var(--drop));
+  transform:translate(var(--land-x),var(--land-y));
+  transition:height .54s,transform .65s,top .55s;
+  animation:scatter-paper var(--fall) var(--delay) cubic-bezier(.18,.57,.3,1) backwards
+}
+.blank-deck .card-paper{
+  filter:drop-shadow(0 1px 2px #132e4817);
+  transform:perspective(750px) rotateZ(var(--spin)) rotateX(var(--pitch)) rotateY(var(--bank));
+  animation:paper-breeze var(--period) var(--phase) ease-in-out infinite alternate
+}
+@keyframes scatter-paper{
+  0%{opacity:0;transform:translate(calc(var(--side)*var(--sheet)*.38),-3vh) rotateY(77deg)}
+  14%{opacity:1}
+  28%{transform:translate(calc(var(--land-x)*.46 + var(--side)*var(--sheet)),calc(var(--land-y)*.48 - var(--loft)*86vh))
+    rotateZ(calc(var(--side)*75deg)) rotateX(58deg)}
+  63%{transform:translate(calc(var(--land-x)*.94),calc(var(--land-y) - var(--loft)*30vh))
+    rotateZ(calc(var(--side)*-19deg)) rotateX(-18deg)}
+  100%{transform:translate(var(--land-x),var(--land-y))}
+}
+@keyframes paper-breeze{
+  from{translate:-.5vw -.8vh;rotate:1 .35 .6 -11deg}
+  50%{translate:calc(var(--side)*.81vw) .1vh;rotate:1 .6 .3 3deg}
+  to{translate:.44vw .96vh;rotate:.3 1 .7 14deg}
+}
+.blank-deck.gathering .card-paper{animation-play-state:paused}
+.blank-deck.gathering{scale:.85;translate:0 -2vh}
+.print-mark{filter:drop-shadow(0 3px 4px #132e4825)}
+.skill-name{position:relative}
+.skill-name::before{
+  content:'';position:absolute;inset:-.5em -1em;z-index:-1;
+  background:radial-gradient(ellipse,#fffefaeb 25%,transparent 72%)
+}
+.skills-view h2{font-size:min(6vw,7.6vh)}
+.categories{display:flex;justify-content:center;gap:3.3vw;margin-top:.8vh}
+.categories button{
+  position:relative;min-height:clamp(30px,5vh,55px);color:#475567;
+  font:500 clamp(12px,1.12vw,19px) system-ui,sans-serif
+}
+.categories button[aria-pressed=true],.categories button:hover{color:var(--blue)}
+.categories button:after,.to-skills:after{
+  content:'';position:absolute;left:0;bottom:0;height:5px;width:110%;
+  background:url(./art/brush.webp) center/100% 100%;mix-blend-mode:multiply;
+  transform:scaleX(0);transform-origin:left;transition:transform .42s
+}
+.to-skills:after{bottom:4px;transform:scaleX(.63)}
+.categories button[aria-pressed=true]:after,.to-skills:hover:after{transform:scaleX(1)}
+.skill-fan{
+  position:absolute;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));
+  grid-auto-rows:1fr;left:50%;transform:translateX(-50%);top:20%;height:68%;
+  --cols:8;--card:var(--sheet);width:min(88vw,155vh);--lift:.48vh;
+  --speed:1.23s;--drift:1.05vh;--label:clamp(13px,min(1.48vw,2.36vh),28px)
+}
+.skill-fan.filtered{
+  --cols:6;--lift:.88vh;--speed:.86s;--drift:1.65vh;
+  --label:clamp(16px,1.55vw,30px);top:29%;height:44%;width:89%
+}
+.skill-fan button{
+  position:relative;display:grid;align-content:center;justify-items:center;
+  color:#1e3048;min-width:0;min-height:0;
+  animation:levitate var(--period) var(--phase) ease-in-out infinite;
+  translate:0 calc(var(--offset)*var(--lift)*.58)
+}
+.packet{position:relative;display:block;perspective:900px;width:calc(var(--card)*5/7);height:var(--card)}
+.leaf{
+  display:block;position:absolute;inset:0;transform-style:preserve-3d;
+  transform:translateZ(var(--dist)) rotateY(var(--yaw)) rotateZ(var(--tilt)) rotateX(6deg);
+  transition:transform .55s cubic-bezier(.23,.72,.22,1);
+  animation:tumble var(--period) var(--phase) ease-in-out infinite alternate
+}
+.card-paper,.skill-back{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:linear-gradient(#fffdf7,#fdfbf4) center / 89% 92% no-repeat
+}
+.card-paper::before,.skill-back{
+  content:'';position:absolute;inset:0;
+  border-image:url(./art/ace.webp) 6.8% 9% / 6.8% 9%
+}
+.blank-deck .card-paper::before{opacity:.27}
+.skill-back,.print-mark{backface-visibility:hidden}
+.skill-back{
+  transform:rotateY(180deg);color:#fcfcf7;
+  background:radial-gradient(ellipse,#254970,#101f33) center/88% 91% no-repeat;
+  font:400 calc(var(--card)*.4)/1 var(--serif)
+}
+.skill-back:before,.skill-back:after{
+  content:'♣';position:absolute;font:400 calc(var(--card)*.12)/1 Georgia,serif;opacity:.82
+}
+.skill-back:before{top:9%;left:14%}
+.skill-back:after{bottom:9%;right:14%;rotate:180deg}
+.deal .print-mark{animation:reveal-face var(--speed) calc(var(--order)*.008s) both}
+.deal .skill-back{animation:turn-back var(--speed) calc(var(--order)*.008s) both}
+@keyframes reveal-face{0%,52%{transform:rotateY(-180deg)}84%,100%{transform:rotateY(0)}}
+@keyframes turn-back{0%,52%{transform:rotateY(0)}84%,100%{transform:rotateY(180deg)}}
+.print-mark .brush-mark{width:66%;margin:0}
+.school.landed .skill-fan .tracer{animation-delay:calc(var(--speed)*.58 + var(--order)*.009s + var(--stroke)*.065s)}
+.skill-name{
+  display:block;font:400 var(--label)/1.04 var(--serif);margin-top:1.42vh;
+  text-shadow:0 1px 3px #fffdf7;white-space:nowrap
+}
+.filtered .skill-name{margin-top:2.8vh}
+.skill-fan button:is(:hover,:focus-visible,[aria-pressed=true]){color:var(--blue);z-index:2}
+.skill-fan button:is(:hover,:focus-visible,[aria-pressed=true]) .leaf{
+  transform:translate3d(0,-.7vh,106px) rotateY(-4deg) rotateZ(-3deg)
+}
+@keyframes levitate{
+  0%,100%{transform:translate(0,calc(-1 * var(--drift)))}
+  27%{transform:translate(calc(var(--side)*.49vw),0)}
+  56%{transform:translate(.08vw,var(--drift))}
+  80%{transform:translate(calc(var(--side)*-.52vw),0)}
+}
+@keyframes tumble{
+  from{rotate:1 1 .3 -14deg;scale:.94}
+  48%{rotate:0 1 .4 var(--roll);scale:1}
+  to{rotate:1 .8 -.4 15deg;scale:1.025}
+}
+.skill-fan button:is(:hover,:focus-visible) .leaf{animation-play-state:paused}
+.application{
+  position:absolute;top:90%;width:100%;display:flex;justify-content:center;align-items:center;
+  gap:1em;font:400 clamp(18px,min(2.2vw,3.8vh),36px)/1.22 var(--serif)
+}
+.filtered+.application{top:80%}
+.application button{font:inherit;padding:.22em 0}
+.application button:hover,.application button span{color:var(--blue)}
+.application button span{font-size:.65em}
+
+/* Two packets separate, cut across each other, interleave, then deal out.
+   Labels stay on the paper until the cards have reached their own slots. */
+.deal .packet{animation:shuffle-deal var(--speed) calc(var(--order)*.008s) both}
+.deal .skill-name{animation:arrive .38s calc(var(--speed)*.8 + var(--order)*.008s) both}
+.gather .packet{animation:gather-cards .36s ease-in both}
+.gather .skill-name{opacity:0}
+@keyframes shuffle-deal{
+  0%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.74) rotate(-13deg)}
+  12%{opacity:1;transform:translate(var(--dx),var(--dy)) rotate(-6deg)}
+  29%{transform:translate(calc(var(--dx) + var(--side)*var(--card)*.8),calc(var(--dy) + var(--side)*1.7vh)) rotate(calc(var(--side)*14deg))}
+  46%{transform:translate(calc(var(--dx) - var(--side)*var(--card)*.35),calc(var(--dy) - var(--side)*1.5vh)) rotate(calc(var(--side)*-7deg))}
+  55%{transform:translate(var(--dx),var(--dy)) rotate(4deg);animation-timing-function:cubic-bezier(.18,.77,.19,1)}
+  100%{transform:none}
+}
+@keyframes gather-cards{
+  to{transform:translate(var(--dx),var(--dy)) rotate(calc(var(--side)*7deg)) scale(.86)}
+}
+@media(max-aspect-ratio:1.23){
+  .skills-view{--sheet:min(12vw,11.5vh)}
+  .skill-fan.all{--cols:6;--label:min(2vw,2.2vh);width:91%}
+}
+@media(max-aspect-ratio:1/1){
+  .school h2{font-size:min(10vw,8vh)}
+  .school-heading{padding-top:14vh}
+  .school .small-caps{font-size:clamp(9px,2.45vw,12px);letter-spacing:.125em}
+  .standing{font-size:clamp(11px,3vw,15px)}
+  .relation{font-size:min(3.3vw,2.25vh);padding:0 5%;text-wrap:balance}
+  .relation strong{display:block;margin:0}
+  .field-view h3{margin:3vh 0 1.3vh}
+  .field-view ul{flex-direction:column;gap:.62vh;text-align:left;width:max-content;max-width:86vw;font-size:min(5.4vw,2.9vh)}
+}
+@media(max-aspect-ratio:1/1){
+  .campus{--span:93vw}
+  .campus .school-heading{padding-top:14vh}
+  .disciplines{margin-top:5.4vh}
+  .disciplines button:nth-child(n){transform:none;font-size:min(5.4vw,3.6vh);gap:.65vh}
+  .disciplines .subject-mark{width:min(13vw,7vh)}
+  .field-name{white-space:normal;max-width:95%;min-height:2.2em;line-height:1.05}
+  .field-name svg{display:none}
+  .qualification{font-size:min(2.85vw,1.9vh);max-width:92%;line-height:1.3;text-wrap:balance}
+  .confluence{height:6vh}
+  .school .skills-link{font-size:min(7.5vw,4.5vh)}
+  .school .skills-view h2{font-size:min(10vw,6vh)}
+  .skills-view{padding-top:3.8vh}
+  .categories{gap:5vw;margin-top:1.35vh}
+  .skills-view.compact{--sheet:min(29vw,16vh)}
+  .compact .blank-deck{--drop:40vh}
+  .skill-fan.filtered{--cols:3;top:26%;height:50%;width:92%;--lift:.27vh;--label:min(4.2vw,2.6vh)}
+  .skill-name{white-space:normal}
+  .filtered .skill-name{margin-top:1.4vh}
+  .application{flex-direction:column;gap:.08vh;font-size:min(5.1vw,3vh)}
+}
+@media(max-aspect-ratio:.72){
+  .skills-view{--sheet:min(14.5vw,6.98vh)}
+  .blank-deck{--range:91vw;--drop:60vh;--centre:52%}
+  .skill-fan.all{
+    --cols:4;--lift:.095vh;--drift:.43vh;--label:min(3.62vw,1.95vh);
+    width:95%;top:17.8%;height:70%
+  }
+  .skill-fan.all .skill-name{margin-top:.78vh;white-space:normal;text-wrap:balance}
+  .skill-fan.all .skill-name:has(wbr){font-size:calc(.86 * var(--label));line-height:.96}
+  .skill-fan.all button{--lift:.16vh}
+  .skill-fan.all .leaf{transform:translateZ(calc(var(--dist) - 32px)) rotateY(var(--yaw)) rotateZ(var(--tilt))}
+  .application{top:89.5%}
+}
+@media(max-height:520px) and (min-aspect-ratio:1/1){
+  .campus{--span:77vw}
+  .campus .school-heading{padding-top:8vh}
+  .school h2{font-size:8vh}
+  .disciplines{margin-top:2.5vh}
+  .disciplines button{font-size:min(3vw,5vh)}
+  .field-view h3{margin-top:3vh}
+  .field-view ul{font-size:min(4vh,2.7vw);max-width:77vw}
+  .confluence{height:5vh}
+  .school .skills-link{font-size:6.5vh;min-height:32px}
+  .categories{margin:0}
+  .skills-view{padding-top:1vh}
+  .skills-view{--sheet:13.6vh}
+  .skill-fan.all{--label:min(1.64vw,3.4vh);--lift:.09vh;top:19%}
+  .skills-view.compact{--sheet:22vh}
+  .skill-fan.filtered{--label:min(1.8vw,4vh)}
+  .application{top:88%;font-size:4.3vh}
+}
+@media(max-aspect-ratio:1/1) and (max-height:690px){
+  .campus .school-heading,.school-heading{padding-top:12vh}
+  .school-heading h2{margin:.7vh 0}
+  .field-view ul{font-size:min(5vw,2.7vh)}
+  .disciplines{margin-top:3.7vh}
+  .categories{gap:4.5vw}
+}
+@media(prefers-reduced-motion:reduce){
+  .school *,.school *::after{animation:none!important;transition:none!important}
+}

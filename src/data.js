@@ -1,30 +1,64 @@
+// Public portfolio copy shared by the ink and classic views.
+const singlekeyTopics = [
+  {
+    label: 'Risk model',
+    lines: [
+      'I built a rent-default scorecard from about 1,400 contracts and roughly 250 credit, application and income variables. SingleKey used it to set Rent Guarantee pricing tiers.',
+      'It beat nine alternatives, with a cross-validated Gini of 0.60 versus 0.36 for credit score alone.',
+      'I showed leadership that the highest-risk group represented roughly 20% of tenants but accounted for 70% of defaults.'
+    ]
+  },
+  {
+    label: 'Analytics',
+    lines: [
+      'I built Grafana dashboards using SQL and PostgreSQL to track marketing KPIs and realtor partnerships across nearly 10,000 accounts.',
+      'I monitored unusual account activity and tracked the cost, volume and pass rates of AI document checks.',
+      'I delivered 30+ analyses for leadership and business teams on pricing, attribution, lifetime value, conversion, drop-off and affiliate payouts.'
+    ]
+  },
+  {
+    label: 'Data quality',
+    lines: [
+      'I standardized definitions for first purchases, paid vs. free transactions, customer segments and currency-adjusted pre-tax revenue.',
+      'I fixed missing-value errors and stopped partner transactions from inflating first-purchase counts.',
+      'I extracted tradelines from credit bureau XML in S3. I also built a benchmark of hundreds of documents to test an AI fraud model, which flagged dozens for review.'
+    ]
+  },
+  {
+    label: 'Backend',
+    lines: [
+      'I traced duplicate claims, missing profile data, checkout failures and misclassified signups to their causes in Django and Next.js.',
+      'I built ETL pipelines in Python and PostgreSQL and wrote a Django command with a schema migration, dry runs and idempotent retries to import hundreds of claim files.',
+      'I investigated user reports with Sentry, Hotjar and SQL, submitted fixes and shared diagnoses with engineering.'
+    ]
+  }
+]
+
 // EXPERIENCES — five career acts
 export const experiences = [
   {
     id: 'singlekey',
+    topics: singlekeyTopics,
     type: 'exp',
     suit: 'A',
     suitGlyph: '♠',
-    tag: 'ASIP · Now',
+    tag: 'Analytics · Now',
     accent: '#f5d77a',
-    title: 'Data Engineer (Co-op)',
-    subtitle: 'SingleKey Inc.',
-    period: 'May 2026 — Aug 2027',
+    title: 'Data Analyst',
+    subtitle: 'SingleKey',
+    period: 'Jun 2026 — Present',
     location: 'Toronto · Hybrid',
-    summary:
-      "Just started a 16-month co-op through U of T's ASIP program — building data pipelines and BI dashboards for a fast-paced PropTech startup.",
-    details: [
-      'Building and maintaining data pipelines to support analytics and reporting across product, business, and marketing functions.',
-      'Collaborating with product and business stakeholders to define data requirements and unblock decisions.',
-      'Supporting business intelligence and product analytics initiatives — turning raw events into measurable signal.',
-      'Developing and maintaining internal dashboards and reports for cross-functional teams.',
-      'Assisting with data modelling and data quality efforts to keep the warehouse honest.',
-      'Reporting to Konrad Droeske, Engineering Director, in a flexible hybrid setup.'
-    ],
+    summary: 'I build ETL pipelines, model rent-default risk and monitor data quality.',
+    details: singlekeyTopics.flatMap(topic => topic.lines),
     current: true
   },
   {
     id: 'lenovo',
+    highlights: [
+      'I trained YOLO detectors and CNNs for Game Mode on Lenovo PCs. They recognized game elements in real time with over 85% accuracy.',
+      'I annotated 5,000+ gameplay images and videos and built a Python and SQL pipeline for 20,000+ records.',
+      'I compared PyTorch models using per-class metrics, confusion matrices and snapshots of missed detections.'
+    ],
     type: 'exp',
     suit: 'K',
     suitGlyph: '♥',
@@ -45,6 +79,10 @@ export const experiences = [
   },
   {
     id: 'cmb',
+    highlights: [
+      'I used Python and SQL to trace inconsistencies in private banking transactions and validate the records.',
+      'I maintained the client database and prepared account activity summaries for relationship managers.'
+    ],
     type: 'exp',
     suit: 'Q',
     suitGlyph: '♣',
@@ -64,6 +102,10 @@ export const experiences = [
   },
   {
     id: 'fab',
+    highlights: [
+      'I built and maintained the boutique’s website with Python, HTML, CSS and JavaScript, tracking over 1,000 user interactions.',
+      'I analyzed engagement and designed promotional content for social media.'
+    ],
     type: 'exp',
     suit: 'J',
     suitGlyph: '♦',
@@ -82,6 +124,11 @@ export const experiences = [
   },
   {
     id: 'cssa',
+    highlights: [
+      'I used Python and Excel to track performance for 100+ student members.',
+      'I built dashboards and maintained the website so student leaders could review event participation.',
+      'I measured each department’s output to help set annual goals and plan rewards.'
+    ],
     type: 'exp',
     suit: '10',
     suitGlyph: '♠',
@@ -105,6 +152,7 @@ export const experiences = [
 export const projects = [
   {
     id: 'housing',
+    blurb: 'I built a Python and SQL pipeline for 10,000+ Toronto housing records. XGBoost cut RMSE by 15% against the baseline. I used K-means to identify five housing zones and mapped price trends with Streamlit and Folium.',
     type: 'proj',
     suit: 'A',
     suitGlyph: '♠',
@@ -125,6 +173,7 @@ export const projects = [
   },
   {
     id: 'music',
+    blurb: 'Explore 600+ concerts across six North American cities. Pick a city to see its genres and venues, with a spinning record that moves to the beat.',
     type: 'proj',
     suit: 'K',
     suitGlyph: '♥',
@@ -143,6 +192,7 @@ export const projects = [
   },
   {
     id: 'uno',
+    blurb: 'A multiplayer card game that runs in the terminal. A TCP server keeps each player’s hand, the turn order and special cards in sync.',
     type: 'proj',
     suit: 'Q',
     suitGlyph: '♣',
@@ -161,6 +211,7 @@ export const projects = [
   },
   {
     id: 'gearup',
+    blurb: 'I built a Java app for Ontario’s G1 driving test. Learners can take mock exams and track their progress. I separated the interface from data storage and integrated an API to validate email addresses.',
     type: 'proj',
     suit: 'J',
     suitGlyph: '♦',
@@ -179,6 +230,7 @@ export const projects = [
   },
   {
     id: 'drmario',
+    blurb: 'I recreated the puzzle game in MIPS assembly, from the bitmap display to the logic for falling capsules, matching colours and scoring.',
     type: 'proj',
     suit: '10',
     suitGlyph: '♠',
@@ -196,15 +248,16 @@ export const projects = [
   },
   {
     id: 'json-tool',
+    blurb: 'Open a JSON annotation file to see the bounding boxes on each image. Draw or adjust boxes, then save the changes back to JSON.',
     type: 'proj',
     suit: '9',
     suitGlyph: '♥',
     tag: 'JS · Tooling',
     accent: '#ed93b1',
     title: 'JSON Annotation Tool',
-    subtitle: 'Bounding-box editor for CV data',
+    subtitle: 'JSON reader and annotation editor',
     summary:
-      'Desktop app for browsing & editing bounding-box annotations linked to images.',
+      'Read JSON files, review image annotations and edit bounding boxes in a desktop app.',
     details: [
       'Built for CV workflows: image preview, JSON editing, batch processing.',
       'Bounding-box creation/editing for training datasets.'
@@ -213,6 +266,7 @@ export const projects = [
   },
   {
     id: 'event',
+    blurb: 'A video annotation tool for computer vision datasets. Record events as they happen, review their timestamps and export the labels.',
     type: 'proj',
     suit: '8',
     suitGlyph: '♣',
@@ -230,6 +284,7 @@ export const projects = [
   },
   {
     id: 'magic-portfolio',
+    blurb: 'The original version of this portfolio turned projects and experience into two interactive decks, with CSS card flips and hand-built canvas effects.',
     type: 'proj',
     suit: '7',
     suitGlyph: '♦',
@@ -250,18 +305,19 @@ export const projects = [
   },
   {
     id: 'douyin-filter',
+    blurb: 'Analyze comments on Chinese TikTok videos. Filter by region or keyword, highlight overseas comments and export the results to CSV or JSON.',
     type: 'proj',
     suit: '6',
     suitGlyph: '♠',
     tag: 'Python · Flask',
     accent: '#ed93b1',
-    title: 'Douyin Comment IP Filter',
+    title: 'Chinese TikTok Comment IP Filter',
     subtitle: 'Geo-aware comment scraper',
     summary:
-      'Fetches and analyzes Douyin (TikTok China) comments, with filtering by IP geolocation, keyword search, and CSV/JSON export.',
+      'Filter Chinese TikTok comments by region or keyword and export the results to CSV or JSON.',
     details: [
       'Filters comments by geographic region with automatic highlighting of overseas IPs.',
-      'Pure-Python ABogus signature generation to bypass Douyin’s Web API signing requirements.',
+      'Python integration for Chinese TikTok comments.',
       'Dual modes: automatic scraping and manual JSON paste, both exporting to JSON/CSV.',
       'Flask backend + gmssl / PyCryptodome for crypto operations.'
     ],
@@ -269,6 +325,7 @@ export const projects = [
   },
   {
     id: 'invoice-dashboard',
+    blurb: 'A dashboard for creating, updating and searching invoices. It uses server-side validation, a Postgres database and URL-based pagination.',
     type: 'proj',
     suit: '5',
     suitGlyph: '♥',
@@ -319,4 +376,86 @@ export const skills = [
     title: "Things I'm exploring",
     tags: ['Generative models', '3D viz', 'Japanese', 'Stage magic']
   }
+]
+
+// The three opening lines also serve as accessible text without WebGL.
+export const profile = {
+  name: 'Terry Huang',
+  focus: 'Data Engineering',
+  studies: ['Computer Science', 'Statistical Science', 'Economics']
+}
+
+export const about = {
+  location: 'Toronto, Canada',
+  bio: [
+    'As a data analyst at SingleKey, I build data pipelines with Python and PostgreSQL and model the risk of missed rent payments.',
+    'SingleKey used my scorecard to set Rent Guarantee pricing tiers. The highest-risk group included about 20% of tenants and accounted for 70% of defaults.',
+    'Before SingleKey, I trained computer vision models at Lenovo. I study statistics, computer science and economics at the University of Toronto.'
+  ],
+  credentials: [
+    {mark:'medal', title:'Governor General’s Academic Medal', detail:'2022–2023'},
+    {mark:'cap', title:'Dean’s List', detail:'University of Toronto · Every year'},
+    {mark:'certificate', title:'RCM Level 10', detail:'Piano & Theory'}
+  ],
+  interests: {
+    title: 'My interests',
+    labels: ['Piano', 'Books', 'Magic'],
+    intro: 'At the piano, I love the hush between two notes. One still lingers in the ear, the other in the imagination. I find that same hush in card magic, a breath before I turn over your card.',
+    books: 'One lifetime has never felt quite enough. Every book lets me inhabit another consciousness, another time, another possibility of being. Two works I hold especially close are',
+    chinese: 'The Temple of Earth and Me',
+    western: 'Slaughterhouse-Five',
+    pianoHint: 'Each of the thirteen keys deals a heart.'
+  },
+  languages: [['English','IELTS 7.5'],['Mandarin','Native'],['Japanese','Beginner']],
+  links: [
+    {label:'Email',href:'mailto:terryzx.huang@mail.utoronto.ca'},
+    {label:'GitHub',href:'https://github.com/terry-huangzx'},
+    {label:'LinkedIn',href:'https://www.linkedin.com/in/terry-zixiang-huang'}
+  ]
+}
+
+export const university = {
+  name: 'University of Toronto',
+  dates: 'Sep 2022 – Aug 2027',
+  cgpa: '3.93',
+  fields: [
+    {
+      name: 'Computer Science', degree: 'Major', icon: 'laptop',
+      related: 'Software engineering · Artificial intelligence · Computer vision',
+      courses: ['Software Design', 'Data Structures & Algorithms', 'Artificial Intelligence', 'Computer Vision',
+        'Database Management', 'Computer Organization', 'Systems Programming']
+    },
+    {
+      name: 'Statistical Science', degree: 'Specialist', focus: 'Economy Focus', icon: 'gaussian',
+      related: 'Machine learning · Data analysis · Visualization',
+      courses: ['Probability', 'Statistics and Data Analysis', 'Machine Learning', 'Data Visualization', 'Survey Design',
+        'Time Series', 'Multivariate Analysis']
+    },
+    {
+      name: 'Economics', degree: 'Minor', icon: 'bank',
+      related: 'Economic analysis · Finance',
+      courses: ['Microeconomics', 'Macroeconomics', 'Financial Economics']
+    }
+  ]
+}
+
+// Each skill points to a specific piece of work, or a field when there is
+// no public example. Keep the labels in sync with the deck's own titles.
+export const toolkit = [
+  {name:'Languages', items:[
+    ['Python','singlekey'], ['Java','gearup'], ['C','uno'], ['SQL','singlekey'],
+    ['R',null,'Statistical analysis'], ['SAS',null,'Data management and statistical analysis']
+  ]},
+  {name:'Data & AI', items:[
+    ['PyTorch','lenovo'], ['scikit-learn',null,'Machine learning'], ['OpenCV','lenovo'],
+    ['Labelme / LabelImg','lenovo'], ['Grafana','singlekey'], ['Streamlit','housing']
+  ]},
+  {name:'Web', items:[
+    ['Django','singlekey'], ['PostgreSQL','invoice-dashboard'], ['HTML / CSS','fab'],
+    ['JavaScript','json-tool'], ['React','magic-portfolio'], ['Next.js','invoice-dashboard']
+  ]},
+  {name:'Tools', items:[
+    ['Git',null,'Version control'], ['AWS','singlekey'], ['Linux',null,'Systems programming'],
+    ['Sentry','singlekey'], ['Photoshop',null,'Graphic design'], ['Unit testing',null,'Software design']
+  ]}
 ]

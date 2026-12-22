@@ -6,6 +6,8 @@ import Cursor from './components/Cursor.jsx'
 import Piano from './components/Piano.jsx'
 import { skills, experiences, projects } from './data.js'
 
+const currentRole = experiences.find(role => role.current)
+
 function MagicianSVG() {
   return (
     <svg viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg">
@@ -220,7 +222,7 @@ function Hero({ onActs, onTricks, onMagicianClick, erupting }) {
             </span>
           </h1>
           <p className="hero-tag">
-            Currently <b>building data pipelines</b> at SingleKey through U of T's ASIP program. By night I train computer vision models, build little games in MIPS, and pull confetti out of my projects whenever you're not looking.
+            I’m a <b>{currentRole.title}</b> at {currentRole.subtitle}, working on rent-default risk and pricing. By night I train computer vision models, build little games in MIPS, and pull confetti out of my projects whenever you're not looking.
           </p>
           <div className="hero-actions">
             <button className="btn btn-gold" onClick={onActs}>
@@ -298,7 +300,7 @@ function Hero({ onActs, onTricks, onMagicianClick, erupting }) {
               <circle cx="12" cy="12" r="3" />
               <path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="#f5d77a" strokeWidth="2" />
             </svg>
-            ASIP @ SingleKey
+            {currentRole.title} @ {currentRole.subtitle}
           </div>
           <div className="float-tag t3">click ✦</div>
         </div>
@@ -307,10 +309,10 @@ function Hero({ onActs, onTricks, onMagicianClick, erupting }) {
       <div className="hero-bento">
         <div className="hb b-now">
           <div className="hb-label">currently...</div>
-          <h4>Data Engineer at SingleKey</h4>
-          <p>16-month PEY co-op — pipelines, dashboards, and a lot of SQL.</p>
+          <h4>{currentRole.title} at {currentRole.subtitle}</h4>
+          <p>{currentRole.summary}</p>
           <div className="now-pulse">
-            <span className="pip" /> May 2026 — Aug 2027
+            <span className="pip" /> {currentRole.period}
           </div>
         </div>
         <div className="hb b-piano">

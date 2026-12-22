@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 
 // Salamander Grand Piano samples (Alexander Holm, CC-BY 3.0), in public/piano/.
 // Notes between samples are pitch-shifted from the nearest one.
@@ -66,19 +66,32 @@ async function playNote(midi) {
   }
 }
 
-export default function Piano() {
+const notes = ['C4','C sharp 4','D4','D sharp 4','E4','F4','F sharp 4','G4','G sharp 4','A4','A sharp 4','B4','C5']
+
+export default function Piano({onNote}) {
   const [pressed, setPressed] = useState(() => new Set())
   const releases = useRef(new Map())
   const mouseDown = useRef(false)
+  useEffect(() => {
+    const held = releases.current
+    return () => {
+      for (const stop of held.values()) stop?.()
+      held.clear()
+    }
+  }, [])
 
   const press = (midi) => {
     if (releases.current.has(midi)) return
-    releases.current.set(midi, null)
+    const pending = () => {}
+    releases.current.set(midi, pending)
+    onNote?.(midi)
     setPressed((p) => new Set(p).add(midi))
     playNote(midi).then((release) => {
       // Key may already be up by the time the samples finished loading.
-      if (releases.current.has(midi)) releases.current.set(midi, release)
+      if (releases.current.get(midi) === pending) releases.current.set(midi, release)
       else release()
+    }).catch(() => {
+      if (releases.current.get(midi) === pending) release(midi)
     })
   }
 
@@ -100,6 +113,17 @@ export default function Piano() {
   }
 
   const keyProps = (midi) => ({
+    role: 'button',
+    tabIndex: 0,
+    'aria-label': notes[midi-60],
+    onKeyDown: (e) => {
+      if (e.key==='Enter'||e.key===' ') {
+        e.preventDefault()
+        if (!e.repeat) press(midi)
+      }
+    },
+    onKeyUp: (e) => { if (e.key==='Enter'||e.key===' ') release(midi) },
+    onBlur: () => release(midi),
     onPointerDown: (e) => {
       e.preventDefault()
       e.stopPropagation()
@@ -116,7 +140,7 @@ export default function Piano() {
   return (
     <div
       className="piano-keys"
-      onPointerEnter={loadBuffers}
+      onPointerEnter={()=>loadBuffers().catch(()=>{buffersPromise=null})}
       onPointerUp={releaseAll}
       onPointerLeave={releaseAll}
       onPointerCancel={releaseAll}

@@ -1,0 +1,106 @@
+.subject-mark{
+  position:relative;display:block;width:min(7.6vw,10vh);aspect-ratio:1;
+  margin-bottom:1vh;perspective:650px;isolation:isolate
+}
+.subject-mark svg{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.subject-mark .spline{
+  overflow:visible;fill:none;stroke:#134884;stroke-width:1.36;stroke-linecap:round
+}
+.disciplines .fitted{stroke-dasharray:1;animation:trace-ink .72s .34s both}
+.school[data-mode=field]{--reveal-at:.91s}
+.school[data-subject=gaussian]{--reveal-at:1.43s}
+.school[data-subject=gaussian] .field-intro{animation-duration:1.82s}
+.school[data-subject=bank]{--reveal-at:1s}
+.campus-layer[inert]{
+  position:absolute;inset:0;pointer-events:none;animation:leave-campus .31s both
+}
+[data-subject=laptop] .campus .laptop,
+[data-subject=gaussian] .campus .gaussian,
+[data-subject=bank] .campus .bank{visibility:hidden}
+@keyframes leave-campus{to{opacity:0;transform:scale(.96)}}
+.field-intro{
+  --extent:min(32vh,43vw,270px);
+  pointer-events:none;position:absolute;inset:0;overflow:hidden;
+  animation:finish-field 1.48s both
+}
+.field-intro .subject-mark{
+  position:absolute;top:40%;left:50%;width:var(--extent);margin:0;
+  transform:translate(-50%,-50%);
+  animation:approach .49s cubic-bezier(.2,.69,.22,1) both
+}
+@keyframes approach{
+  from{left:var(--entry-x);top:var(--entry-y);width:var(--entry-size);transform:none}
+  to{left:50%;top:40%;width:var(--extent);transform:translate(-50%,-50%)}
+}
+@keyframes finish-field{0%,83%{opacity:1}100%{opacity:0}}
+.school.landed .field-intro .tracer{animation:none}
+.school.landed .field-view .school-heading,
+.school[data-mode=field] .to-skills{
+  animation:arrive .48s var(--reveal-at) both
+}
+.school.landed .field-view h3{animation-delay:calc(var(--reveal-at) + .09s)}
+.school.landed .field-view ul{animation:none}
+.field-view li{animation:arrive .46s calc(var(--reveal-at) + .14s + var(--course)*.044s) both}
+
+.school[data-subject=laptop]{--reveal-at:1.24s}
+.school[data-subject=laptop] .field-intro{animation-duration:1.64s}
+.field-intro .laptop svg{animation:dissolve-screen .49s .59s both}
+@keyframes dissolve-screen{
+  to{opacity:0;transform:translateZ(-170px) rotateX(11deg)}
+}
+.code-flight{
+  position:absolute;inset:0;perspective:600px;perspective-origin:50% 42%;
+  font:500 calc(var(--extent)*.067)/1.1 ui-monospace,monospace;color:#0d1e32
+}
+.code-flight span{
+  position:absolute;left:50%;top:calc(26% + 8% * var(--line));white-space:pre;
+  animation:spill-code .91s var(--delay) cubic-bezier(.32,.13,.58,.86) both
+}
+.code-flight span:nth-child(3n+1){color:#145399}
+@keyframes spill-code{
+  0%{opacity:0;transform:translate(-50%,-50%) translateZ(-185px) scale(.35)}
+  18%{opacity:1}
+  63%{opacity:.92}
+  100%{opacity:0;transform:translate(-50%,-50%) translate3d(var(--dx),var(--dy),438px) rotateZ(var(--roll)) rotateY(var(--yaw))}
+}
+
+/* The blue edge of the surface becomes the departing ink stroke. */
+.subject-mark [data-mark=gaussian]{overflow:visible}
+.fitted{filter:url(#ink-tooth)}
+.field-intro .fitted{stroke-width:.95}
+.field-intro [data-mark=gaussian]{animation:erase-axes .38s .87s both}
+@keyframes erase-axes{to{opacity:0;transform:translateZ(-110px) rotateY(22deg)}}
+.field-intro .fitted{stroke-dasharray:1;animation:let-go .21s .92s linear both}
+@keyframes let-go{to{stroke-dashoffset:-1;opacity:0}}
+.ink-flight path{
+  stroke:#101e30;animation:longhand .83s .88s cubic-bezier(.23,.085,.61,.43) both
+}
+.ink-flight path:nth-child(6){opacity:.7}
+.ink-flight path:nth-child(7){stroke:#2165b3}
+.ink-flight path:last-child{stroke:#f9f7ed;opacity:.8}
+@keyframes longhand{
+  from{stroke-dashoffset:var(--head)}
+  to{stroke-dashoffset:var(--tail)}
+}
+
+/* Each currency is a separate brush drawing, launched on its own arc. */
+.field-intro [data-mark=bank]{animation:bank-recedes .49s .56s both}
+@keyframes bank-recedes{to{transform:translateZ(-220px);opacity:0}}
+.cash{
+  display:block;position:absolute;top:33%;left:38%;width:23%;aspect-ratio:1;
+  animation:currency-pop .68s calc(.45s + var(--i)*.04s) both
+}
+.cash-pound{--x:-5.4;--y:-1.6;--roll:-32deg}
+.cash-yen{--x:4.9;--y:-2.5;--roll:29deg}
+.cash-dollar{--x:-.85;--y:-4.4;--roll:15deg}
+.cash-euro{--x:2.6;--y:-3.7;--roll:-25deg}
+.cash-rupee{--x:-3.3;--y:-3.3;--roll:37deg}
+@keyframes currency-pop{
+  0%{opacity:0;transform:scale(.14)}
+  18%{opacity:1}
+  56%{opacity:1;transform:translate(calc(68% * var(--x)),calc(100% * var(--y))) rotate(var(--roll)) scale(1.08)}
+  100%{opacity:0;transform:translate(calc(100% * var(--x)),calc(100% * var(--y) + 170%)) rotate(calc(1.6 * var(--roll))) scale(.75)}
+}
+@media(prefers-reduced-motion:reduce){
+  .field-intro,.campus-layer[inert]{display:none}
+}
